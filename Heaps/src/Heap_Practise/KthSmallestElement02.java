@@ -22,7 +22,7 @@ public class KthSmallestElement02 {
 		// Optimized
 		int[] arr = {10,2,8,3,-6,-2,9,-12};
 		int k = 4;
-		// MinHeap
+		// MaxHeap
 		PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());
 		for(int ele : arr) {
 			pq.add(ele);
