@@ -3,6 +3,12 @@ package DP_Practise;
 import java.util.Arrays;
 import java.util.Scanner;
 
+/*
+  *  You are given a number 'n'. Denoting that there are 'n' 
+  *  friends. Find out the no. of ways in which a person can 
+  *  either pair up or stay single.
+  */
+
 public class FriendsPairingProblem01 {
 	
 	public static void main(String[] args) {

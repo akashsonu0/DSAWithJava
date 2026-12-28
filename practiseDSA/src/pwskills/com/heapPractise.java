@@ -1,22 +1,30 @@
 package pwskills.com;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
+import java.util.Scanner;
 
 public class heapPractise {
-	public static void main(String[] args) {
-		int[] arr = {6,5,3,2,8,10,9};
-		int k = 3;
-		PriorityQueue<Integer> pq = new PriorityQueue<Integer>();
-		List<Integer> ans = new ArrayList<Integer>();
-		for(int ele : arr) {
-			pq.add(ele);
-			if(pq.size() > k) ans.add(pq.remove());
-		}
-		while(pq.size()>0) {
-			ans.add(pq.remove());
-		}
-		System.out.println(ans);
+	public static int profit(int i,int[] wt,int[] val,int C, int[][] dp) {
+		if(i == wt.length) return 0;
+		if(dp[i][C] != -1) return dp[i][C];
+		int skip = profit(i+1,wt,val,C,dp);
+		if(wt[i]>C) return dp[i][C] = skip;
+		int take = val[i] + profit(i+1,wt,val,C-wt[i],dp);
+		return dp[i][C] = Math.max(skip, take);
+		
 	}
+	public static void main(String[] args) {
+		int[] val = {5,3,9,16};
+		int[] wt = {1,2,8,10};
+		int C = 11;
+		int n = wt.length;
+		int[][] dp = new int[n][C+1];
+		for(int i=0;i<dp.length;i++) 
+			for(int j=0;j<dp[0].length;j++) dp[i][j] = -1;
+				System.out.println(profit(0,wt,val,C,dp));
+			}
+		
 }
