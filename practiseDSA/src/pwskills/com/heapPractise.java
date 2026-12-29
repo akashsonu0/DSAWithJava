@@ -7,24 +7,35 @@ import java.util.PriorityQueue;
 import java.util.Scanner;
 
 public class heapPractise {
-	public static int profit(int i,int[] wt,int[] val,int C, int[][] dp) {
-		if(i == wt.length) return 0;
-		if(dp[i][C] != -1) return dp[i][C];
-		int skip = profit(i+1,wt,val,C,dp);
-		if(wt[i]>C) return dp[i][C] = skip;
-		int take = val[i] + profit(i+1,wt,val,C-wt[i],dp);
-		return dp[i][C] = Math.max(skip, take);
+	public static void main(String[] args) {
+		int[] arr = {8,6,2,4};
+		int target = 12;
+		// i = 0 to n-1 | target = target to 0;
+		int[][] dp = new int[arr.length][target+1];
+		for(int i=0;i<dp.length;i++)
+			for(int j=0;j<dp[0].length;j++) dp[i][j] = -1;
+		System.out.println(subset(0,arr,target,dp));
+	
+	}
+	
+	public static boolean subset(int i, int[] arr, int target,int[][] dp) {
+		if(i == arr.length) {
+			if(target == 0) return true;
+			else return false;
+		}
+		if(dp[i][target] != -1) return (dp[i][target] == 1);
+		boolean ans = false;
+		boolean skip = subset(i+1,arr,target,dp);
+		if(target-arr[i]<0) ans = skip;
+		else {
+			boolean pick = subset(i+1,arr,target-arr[i],dp);
+			ans = pick || skip;
+			
+		}
+		if(ans) dp[i][target] = 1;
+		else dp[i][target] = 0;
+		return ans;
 		
 	}
-	public static void main(String[] args) {
-		int[] val = {5,3,9,16};
-		int[] wt = {1,2,8,10};
-		int C = 11;
-		int n = wt.length;
-		int[][] dp = new int[n][C+1];
-		for(int i=0;i<dp.length;i++) 
-			for(int j=0;j<dp[0].length;j++) dp[i][j] = -1;
-				System.out.println(profit(0,wt,val,C,dp));
-			}
 		
 }
